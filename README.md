@@ -90,7 +90,7 @@ generated PHP TypeScript files are needed. `src/toolkit/` is not covered.
 With the build-system submodule initialized, `make frontend-tests` runs the same
 suite once. `make test` includes it alongside the PHP unit and integration
 suites (which require the Nextcloud/PHP test environment).
-CI runs the PHPUnit suites on PHP 8.3, 8.4, and 8.5. The Vitest suite runs
+CI runs the PHPUnit suites on PHP 8.4 and 8.5. The Vitest suite runs
 once, after the PHP suites in the PHP 8.4 `unit-tests` job.
 
 There are some German "dummy" IBANs which do not correspond to actual
