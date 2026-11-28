@@ -119,7 +119,7 @@ and class constants rather than namespace-dependent XML filenames.
 `scoper.inc.php` also patches Doctrine's attribute driver and query lexer to
 resolve dynamic constants through their scoped classes. The TypeScript
 converter and its standalone Nextcloud API stubs are installed in
-`vendor-bin/php-to-typescript`.
+the shared build-system tool environment.
 The shared `namespace-wrapper.mk` rules build the scoped dependencies;
 `make namespace-wrapper` can also be run separately.
 The Vue components are installed directly from their Git repository through npm,

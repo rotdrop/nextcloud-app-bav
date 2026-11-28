@@ -13,9 +13,6 @@ composer.lock
 vendor
 *-build-hash
 *~
-/vendor-bin/**/vendor/
-/vendor-bin/**/composer.lock
-/vendor-bin/**/.ac-php*
 .vite/
 patches.lock.json
 .phpunit.result.cache
