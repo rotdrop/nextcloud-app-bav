@@ -49,7 +49,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
+          php-version: '8.5'
           extensions: ctype, curl, dom, fileinfo, gd, iconv, intl, mbstring, openssl, pdo_sqlite, posix, simplexml, sqlite3, xml, zip, apcu, bcmath, gmp, imagick
           tools: composer:v2
           coverage: none
@@ -65,6 +65,16 @@ jobs:
       - name: Install app PHP dependencies
         working-directory: ${{ steps.server.outputs.app-dir }}
         run: make dev-setup
+
+      # Shared tools (php-scoper etc.) need PHP >= 8.4.1; tests use the matrix PHP.
+      - name: Switch to matrix PHP version
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: ctype, curl, dom, fileinfo, gd, iconv, intl, mbstring, openssl, pdo_sqlite, posix, simplexml, sqlite3, xml, zip, apcu, bcmath, gmp, imagick
+          tools: composer:v2
+          coverage: none
+          ini-values: apc.enable_cli=1, memory_limit=1G
 
       - name: Enable app
         working-directory: ${{ steps.server.outputs.server-dir }}
