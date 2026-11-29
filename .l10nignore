@@ -23,7 +23,6 @@ src/toolkit/util/pangram.ts
 src/toolkit/util/print-r.js
 src/toolkit/util/settings-sync.ts
 vendor/
-vendor-bin/
 vendor-scoped/
 statistics/
 # BEGIN tentatively unreferenced PHP files.

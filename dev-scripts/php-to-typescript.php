@@ -28,7 +28,11 @@ ini_set('display_errors', 'stderr');
 $appDir = realpath(__DIR__) . '/..';
 
 try {
-  $autoloader = require_once($appDir . '/vendor-bin/php-to-typescript/vendor/autoload.php');
+  $autoloadFile = getenv('TS_TYPES_AUTOLOAD');
+  if ($autoloadFile === false || $autoloadFile === '') {
+    throw new \RuntimeException('TS_TYPES_AUTOLOAD is not set');
+  }
+  $autoloader = require_once($autoloadFile);
   require_once($appDir . '/vendor/autoload.php');
   require_once($appDir . '/vendor-scoped/autoload.php');
 } catch (\Throwable $t) {
@@ -42,6 +46,11 @@ $autoloader->addPsr4(
   __DIR__ . '/../lib',
   true,
 );
+
+// nextcloud/ocp ships no autoloader
+foreach (['OCP', 'NCU'] as $ocpNamespace) {
+  $autoloader->addPsr4($ocpNamespace . '\\', $appDir . '/vendor/nextcloud/ocp/' . $ocpNamespace, true);
+}
 
 $scopedNamespaces = [
   // \Doctrine::class,

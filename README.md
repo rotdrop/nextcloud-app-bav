@@ -90,7 +90,7 @@ generated PHP TypeScript files are needed. `src/toolkit/` is not covered.
 With the build-system submodule initialized, `make frontend-tests` runs the same
 suite once. `make test` includes it alongside the PHP unit and integration
 suites (which require the Nextcloud/PHP test environment).
-CI runs the PHPUnit suites on PHP 8.3, 8.4, and 8.5. The Vitest suite runs
+CI runs the PHPUnit suites on PHP 8.4 and 8.5. The Vitest suite runs
 once, after the PHP suites in the PHP 8.4 `unit-tests` job.
 
 There are some German "dummy" IBANs which do not correspond to actual
@@ -119,7 +119,7 @@ and class constants rather than namespace-dependent XML filenames.
 `scoper.inc.php` also patches Doctrine's attribute driver and query lexer to
 resolve dynamic constants through their scoped classes. The TypeScript
 converter and its standalone Nextcloud API stubs are installed in
-`vendor-bin/php-to-typescript`.
+the shared build-system tool environment.
 The shared `namespace-wrapper.mk` rules build the scoped dependencies;
 `make namespace-wrapper` can also be run separately.
 The Vue components are installed directly from their Git repository through npm,
