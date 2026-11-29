@@ -8,9 +8,6 @@
       "name": "Claus-Justus Heine"
     }
   ],
-  "require-dev": {
-    "nextcloud/ocp": "dev-stable35"
-  },
   "config": {
     "optimize-autoloader": true,
     "classmap-authoritative": true,

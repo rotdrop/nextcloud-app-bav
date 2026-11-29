@@ -47,11 +47,6 @@ $autoloader->addPsr4(
   true,
 );
 
-// nextcloud/ocp ships no autoloader
-foreach (['OCP', 'NCU'] as $ocpNamespace) {
-  $autoloader->addPsr4($ocpNamespace . '\\', $appDir . '/vendor/nextcloud/ocp/' . $ocpNamespace, true);
-}
-
 $scopedNamespaces = [
   // \Doctrine::class,
   // \Carbon::class,
